@@ -1,7 +1,6 @@
 ---
 name: react-native
-description: Cross-platform mobile development with React — Expo framework, core components, navigation, native modules, EAS Build, OTA updates, and debugging.
-trigger: react native, react-native, expo, expo router, eas build, flatlist, react native navigation, native modules, ota updates
+description: React Native and Expo development: core components, navigation, native modules, EAS Build, OTA updates, debugging. Trigger on: 'React Native', 'React Native navigation', 'Expo', 'Expo Router', 'EAS Build', 'FlatList', 'native modules', 'OTA updates'.
 ---
 
 # React Native

@@ -1,9 +1,9 @@
 ---
-name: sql-optimization-patterns
-description: Master SQL query optimization, indexing strategies, and EXPLAIN analysis to dramatically improve database performance and eliminate slow queries. Use when debugging slow queries, designing database schemas, or optimizing application performance.
+name: postgres-optimization-patterns
+description: Master PostgreSQL query optimization: reading EXPLAIN / EXPLAIN ANALYZE plans, choosing index strategies (B-tree, GIN, GiST, BRIN), and eliminating slow queries. Use when debugging slow Postgres queries, designing Postgres schemas and indexes, or tuning query performance.
 ---
 
-# SQL Optimization Patterns
+# PostgreSQL Optimization Patterns
 
 Transform slow database queries into lightning-fast operations through systematic optimization, proper indexing, and query plan analysis.
 

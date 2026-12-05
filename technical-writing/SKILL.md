@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, ASD-STE100 instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
 ---
 
 # Technical writing
@@ -40,7 +40,9 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
 - Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
 
-## Make statements load one at a time (STE rules)
+## Make statements load one at a time (ASD-STE100)
+
+These rules implement ASD-STE100, the Aerospace Corporation's Simplified Technical English controlled-language standard: a controlled vocabulary, one meaning per word, one instruction per sentence.
 
 - One instruction per sentence. One thought per sentence everywhere else.
 - Split instructions longer than about 20 words and other sentences longer than about 25.

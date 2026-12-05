@@ -326,4 +326,4 @@ This sub-skill handles social media image design only. Does NOT handle:
 - Animation/motion graphics
 - Print production files (CMYK, bleed)
 - Direct social media posting/scheduling
-- AI image generation (supply images, or generate them with a separate authorized capability)
+- AI image generation (supply the photos — pull stock images, see Image Sourcing in the main skill)

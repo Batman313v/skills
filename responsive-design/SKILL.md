@@ -20,7 +20,12 @@ Master modern responsive design techniques to create interfaces that adapt seaml
 
 ## Detailed patterns and worked examples
 
-Detailed pattern documentation lives in `references/details.md`. Read that file when the navigation tier above is insufficient.
+In-depth pattern documentation lives in `references/`. Read the relevant file when the overview above is insufficient:
+
+- `references/breakpoint-strategies.md` — breakpoint strategies: mobile-first, content-driven, and em/rem-based (min/max-width)
+- `references/container-queries.md` — container queries (`container-type`, `@container`, `inline-size`) for component-level responsiveness
+- `references/fluid-layouts.md` — fluid layouts and typography with `clamp()`, `rem`, and `vw`
+- `references/details.md` — detailed patterns and worked examples across the whole skill
 
 ## Best Practices
 

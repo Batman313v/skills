@@ -13,7 +13,7 @@ Automatically diagnose and repair issues.
 3. **Hypothesis**: Identify the root cause (e.g., syntax error, missing dependency, logic bug).
 4. **Fix Execution**: Apply the minimal fix using `edit` or `sed`.
 5. **Verification**: Re-run the command that failed.
-6. **Iteration**: If it fails again, repeat from step 1 with the new error.
+6. **Iteration (bounded)**: If it fails again, repeat from step 1 with the new error. A *changed* error is progress — keep going. If the *same* error repeats, or you reach three iterations on one failure without a new error, stop and escalate: state the error, what you tried, and your best hypothesis, then ask for direction. Never loop indefinitely on a failure that isn't changing.
 
 ### Best Practices
 - **Silent Fixes**: Do not explain why it failed unless asked. Just fix it.

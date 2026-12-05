@@ -1,4 +1,4 @@
-# sql-optimization-patterns — detailed patterns and worked examples
+# postgres-optimization-patterns — detailed patterns and worked examples
 
 ## Optimization Patterns
 

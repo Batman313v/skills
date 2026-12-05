@@ -27,6 +27,6 @@ Blazing fast unit testing with Vite.
 
 ### Advanced
 - Snapshot testing with toMatchSnapshot
-- Coverage reports with c8/istanbul
+- Coverage reports with v8 (default) or istanbul
 - Watch mode with --ui
 - CI: --reporter=junit, --reporter=json

@@ -23,6 +23,12 @@ Unified design skill: brand, tokens, UI, logo, CIP, slides, banners, social phot
 - Banner design for social media, ads, web, print
 - Social photos for Instagram, Facebook, LinkedIn, Twitter, Pinterest, TikTok
 
+## Image Sourcing
+
+For photographic and visual assets — banner backgrounds, social photos, hero imagery, slide backgrounds — pull stock images from a free provider (Unsplash, Pexels, Pixabay) rather than generating them. Use a direct CDN URL or the provider's search API. Do not use OpenCode's `generate_image` tool for these.
+
+Brand-specific identity (logos, icons, CIP mockups) is different: a custom mark can't be stock-sourced, so those use this skill's AI-provider scripts (Gemini / Atlas Cloud / MuAPI), which need external API keys (see Prerequisites).
+
 ## Sub-skill Routing
 
 | Task | Sub-skill | Details |

@@ -22,7 +22,7 @@ ESBuild transpilation (no type-checking). Use `tsc --noEmit` for type checking i
 Rollup-based production build. Code splitting via `manualChunks`. CSS code splitting (per-entry CSS). Asset hashing. Tree-shaking. `build.target` for browser targets. `build.minify` (esbuild/terser).
 
 ### SSR
-`vite.ssr()` export. Node.js-compatible build. `ssrLoadModule()` for dev. `ssrManifest` for preload directives. Framework integrations: `vike`, `@vitejs/plugin-react` with `react-dom/server`.
+SSR: `vite build --ssr <entry>` for production, `build.ssrTarget: 'node'` for Node-compatible output, `vite.ssrLoadModule()` on the dev server for dynamic loading, `--ssrManifest` for client preload directives. Framework integrations: Vike, `@vitejs/plugin-react` with `react-dom/server`.
 
 ### environment variables
 `VITE_*` prefix exposed via `import.meta.env`. Modes: `development`, `production`, custom. `.env`, `.env.local`, `.env.[mode]`. `import.meta.env.SSR` for server check.

@@ -27,9 +27,9 @@ This workflow is self-contained: it requires no sibling skills or skill-relative
 
 ## Workflow
 
-### Step 1: Gather Requirements (AskUserQuestion)
+### Step 1: Gather Requirements (question tool)
 
-Collect via AskUserQuestion:
+Collect via the `question` tool:
 1. **Purpose** — social cover, ad banner, website hero, print, or creative asset?
 2. **Platform/size** — which platform or custom dimensions?
 3. **Content** — headline, subtext, CTA, logo placement?

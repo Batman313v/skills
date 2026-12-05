@@ -72,15 +72,9 @@ What Is → What Could Be → What Is → What Could Be → New Bliss
 
 Pattern breaks at 1/3 and 2/3 positions create engagement peaks.
 
-## Search Commands
+## Choosing a Strategy
 
-```bash
-# Find strategy by goal
-python ../design-system/scripts/search-slides.py "investor pitch" -d strategy
-
-# Get emotion arc
-python ../design-system/scripts/search-slides.py "series a funding" -d strategy --json
-```
+Scan the strategy sections above for the matching presentation goal (e.g. investor pitch, series A funding) and emotion arc.
 
 ## Matching Strategy to Context
 

@@ -1,6 +1,6 @@
 # Social Photos Design Guide
 
-Design social media images via HTML/CSS rendering + screenshot export. Orchestrates the bundled `ui-ux-pro-max`, `brand`, and `design-system` skills; screenshot export runs through Chrome headless, Playwright, or Puppeteer.
+Design social media images via HTML/CSS rendering + screenshot export. Uses this skill's brand and token guidance plus the `ui-ux-pro-max` skill; screenshot export runs through Chrome headless, Playwright, or Puppeteer.
 
 ## Platform Sizes
 
@@ -51,14 +51,14 @@ Create 3-5 concept ideas that:
 - Vary in composition, color, typography approach
 - Align with brand guidelines if available
 
-Present ideas to user via `AskUserQuestion` for approval before designing.
+Present ideas to the user via the `question` tool for approval before designing.
 
 ### Step 4: Design HTML Files
 
 Use these bundled skills in sequence:
 
-1. **`brand`** — Extract brand colors, fonts, voice from user's project
-2. **`design-system`** — Get design tokens (spacing, typography scale, color palette)
+1. **Brand** — Extract the user's brand colors, fonts, voice from the project
+2. **Tokens** — Get design tokens (spacing, typography scale, color palette) from the project's token definitions or the `tailwind-design-system` skill
 3. **`ui-ux-pro-max`** — Layout, hierarchy, visual balance; search a different style, palette, or font pairing per concept for design variety.
 
 For each approved idea + each target size, create an HTML file:
@@ -106,7 +106,7 @@ output/social-photos/
       position: relative;
       /* Background: gradient, solid, or image */
     }
-    /* Design tokens from brand/design-system */
+    /* Design tokens from the project's brand and token definitions */
   </style>
 </head>
 <body>

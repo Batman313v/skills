@@ -62,15 +62,9 @@
 - "Join [notable company] and [notable company]"
 - "As seen in [publication]"
 
-## Search Commands
+## Choosing a Formula
 
-```bash
-# Find formula for slide type
-python ../design-system/scripts/search-slides.py "problem agitation" -d copy
-
-# Get emotion-appropriate formula
-python ../design-system/scripts/search-slides.py "urgency cta" -d copy
-```
+Scan the formula tables above for the matching slide type and emotional intent (e.g. "problem agitation" for PAS-style problem slides, "urgency cta" for closing slides).
 
 ## Quick Reference
 

@@ -109,16 +109,9 @@
 | `contrast-pair` | Before/after |
 | `logo-grayscale` | Client logos |
 
-## Search Commands
+## Choosing a Layout
 
-```bash
-# Find layout for specific use
-python ../design-system/scripts/search-slides.py "metrics dashboard" -d layout
-
-# Contextual recommendation
-python ../design-system/scripts/search-slides.py "traction slide" \
-  --context --position 4 --total 10
-```
+Scan the layout patterns above for the matching use case (e.g. metrics dashboard, traction slide) and position in the deck.
 
 ## Layout Decision Flow
 

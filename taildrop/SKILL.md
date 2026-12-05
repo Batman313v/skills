@@ -1,64 +1,54 @@
 ---
 name: taildrop
-description: >-
-  Send and receive files to/from any device on the Tailscale tailnet using
-  Taildrop. Use when the user asks to send or taildrop a file to a device or
-  phone, ship a build to a device, or check/retrieve pending Taildrop files.
-metadata:
-  author: cobur
+description: "Send and receive files to/from any device on the Tailscale tailnet using Taildrop. Use when the user asks to send or taildrop a file to a device or phone, ship a build to a device, or check/retrieve pending Taildrop files."
 ---
 
 # Taildrop
 
-Transfer files between any two devices on the tailnet with the Tailscale CLI
-(`tailscale file`).
+Move files between devices on the tailnet. Every command below is the real `tailscale file` surface of Tailscale 1.104.5 (verified with `tailscale file --help`).
 
-## Prerequisites
+## Send
 
-- Both sender and receiver must have Tailscale installed and connected to the
-  same tailnet.
-- The receiver must be online: check `tailscale status` (look for `active`).
-  A device not listed is not connected, so the drop will wait.
+```sh
+# to one device, by name
+tailscale file cp ./release.apk Pixel-8:
 
-## Finding device names
+# stdin with an explicit name (a stdin file must have --name)
+cat build.log | tailscale file cp - --name build.log Pixel-8:
 
-`tailscale status` lists every device with its tailnet name and IP. Commands
-take the **device name**, not the IP.
-
-## Send a file
-
-```
-tailscale file cp <source-file> <device-name>:
+# to several devices at once
+tailscale file cp ./app.ipa --targets Pixel-8,Work-Mac:
 ```
 
-The trailing colon means "drop into the device's Taildrop inbox" — no remote
-path needed. The receiver gets a notification; on Android the file appears in
-the Files app (Taildrop/Downloads area).
+- The trailing colon is required: `<name>:` addresses that device's Taildrop inbox.
+- `--targets` lists the devices that are currently valid cp targets (names plus their online/offline state).
+- Files to an **offline** device queue on this machine until the target comes online.
+- `cp` prints no success message. No output and exit 0 means the file is queued or delivered. Check with `tailscale status` if unsure.
+- Windows/PowerShell: quote paths with spaces. Prefer single quotes.
 
-Examples:
+## Retrieve / list
 
+There is no inbox listing command: checking is a retrieval. `get` moves whatever is waiting in **this** machine's inbox into a target directory. An empty inbox means nothing happens, which is the check.
+
+```sh
+# one-shot: drain the inbox into a directory (safe to run to just check)
+tailscale file get ./taildrop-inbox
+
+# block until at least one file arrives, then drain
+tailscale file get --wait ./taildrop-inbox
+
+# continuous: keep pulling until interrupted (Ctrl-C)
+tailscale file get --loop ./taildrop-inbox
+
+# verbose output names each file as it moves, so you can confirm what arrived
+tailscale file get --verbose ./taildrop-inbox
 ```
-tailscale file cp app-debug.apk my-phone:
-tailscale file cp notes.pdf my-laptop:
-tailscale file cp ./build/out.zip my-phone:
-```
 
-On Windows, quote paths that contain spaces:
-`tailscale file cp "C:\My Files\report.pdf" my-phone:`
+- `--conflict` (default `skip`) controls the target directory: `skip` leaves a colliding file in the inbox and prints an error, `overwrite` replaces it, `rename` keeps both.
+- If you need to know *what* is waiting without taking it, there is no non-destructive read — `get --verbose` into a scratch directory is the practical equivalent.
 
-## List / retrieve pending files
+## Troubleshooting
 
-```
-tailscale file ls            # files pending in this machine's Taildrop inbox
-tailscale file get <name>    # download a file someone taildropped to this machine
-```
-
-## Gotchas
-
-- The subcommand is **`file cp`**, not `file send` (old syntax fails on modern
-  Tailscale).
-- On success the command prints **nothing** and exits 0. No output = success.
-- Large files (APKs, archives, media) are fine, but give the shell a generous
-  timeout for big transfers.
-- If the receiver is offline, the file stays queued on the sender and is
-  delivered when the receiver reconnects (as long as the sender stays online).
+- `unknown device` from `cp` → the name is not on this tailnet. Run `tailscale file --targets` for the current list.
+- Nothing arriving on the target → the sender queued to an offline target. Confirm the device is online (`tailscale status`) and re-run `get` on the target.
+- `tailscale file` not found → Tailscale 1.100+ required. Check with `tailscale version`.

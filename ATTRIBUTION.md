@@ -1,6 +1,6 @@
 # Attribution
 
-Skills imported from third-party projects (all MIT-licensed). Original content is preserved; only path/portability adjustments for OpenCode were made where noted.
+Skills imported from third-party projects (MIT- or 0BSD-licensed). Original content is preserved; only path/portability adjustments for OpenCode were made where noted.
 
 | Skill | Source | Imported | Notes |
 |-------|--------|----------|-------|
@@ -19,3 +19,4 @@ Skills imported from third-party projects (all MIT-licensed). Original content i
 | `inference-optimisation` | [sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill) @ `fda968e` | 2026-11-21 | Vendored as-is from the repo's `skills/inference-optimisation/` folder (SKILL.md + `scripts/` + `references/` + `examples/`); repo-root README/PROMPT.md omitted. Bash scripts (`mem.sh`, `queue.sh`) target Linux/macOS GPU machines; Python scripts are cross-platform |
 | `deslop-please` | [deterministic-machines/deslop-please](https://github.com/deterministic-machines/deslop-please) v0.1.6 (Rust architectural linter) | 2026-11-26 | Written from scratch to wrap the tool (upstream ships no skill); CLI reference and fix guidance taken from the upstream README and lint sources |
 | `auto-optimize-code` | [jmschrei/auto-optimize](https://github.com/jmschrei/auto-optimize) v1.0.0 | 2026-12-04 | Adapted for OpenCode: the `fcntl`/`flock` lock gets a Windows `msvcrt` byte-range fallback; the Claude Code session/transcript plumbing (`CLAUDE_CODE_SESSION_ID`, `~/.claude/projects`) is replaced by the OpenCode SQLite database for the `tokens` command; the Agent/AskUserQuestion tools become the task/question tools; `subagent_model` is a free-form OpenCode model id; the `askUserQuestionTimeout` guidance has no OpenCode equivalent and is dropped |
+| `better-microcopy` | [rileycx/better-microcopy](https://github.com/rileycx/better-microcopy) @ `f9b2acd` | 2026-12-29 | Vendored as-is from the repo's `skills/better-microcopy/` folder (single SKILL.md, 0BSD); repo-root `benchmark/`, `evals/`, and `research/` development artifacts omitted |
